@@ -1,0 +1,12 @@
+{
+  "appId": "com.mtfleet.register",
+  "appName": "MT Fleet Register",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

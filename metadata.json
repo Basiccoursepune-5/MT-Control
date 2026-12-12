@@ -1,0 +1,6 @@
+{
+  "name": "MT Fleet Register",
+  "description": "Multi-location Mechanical Transport availability register for vehicles, equipment, plants, oil change schedules, and off-road tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

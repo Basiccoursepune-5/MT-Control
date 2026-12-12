@@ -1,0 +1,419 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized MT Officer administrator account record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the MT Officer admin.",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and location scope assignments.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["officer", "operator"]
+        },
+        "assignedLocationIds": {
+          "type": "array",
+          "description": "Bounded list of up to 50 location IDs accessible to an operator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "assignedLocationIds", "createdAt", "updatedAt"]
+    },
+    "Location": {
+      "title": "Location",
+      "description": "Operational MT unit or detachment location.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "order": {
+          "type": "number"
+        },
+        "hasPasscode": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "code", "order", "hasPasscode", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LocationCredential": {
+      "title": "LocationCredential",
+      "description": "Salted hash credential for location unit lock verification, restricted to MT Officers.",
+      "type": "object",
+      "properties": {
+        "locationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "passcodeHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 128
+        },
+        "salt": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 64
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["locationId", "passcodeHash", "salt", "hint", "updatedBy", "updatedAt"]
+    },
+    "OperatorGrant": {
+      "title": "OperatorGrant",
+      "description": "Email-based location operator authorization grant.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "locationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "operatorEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["operator"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "locationId", "operatorEmail", "role", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "FleetAsset": {
+      "title": "FleetAsset",
+      "description": "Registered vehicle, equipment, or plant entry across operational locations.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["vehicle", "equipment", "plant"]
+        },
+        "locationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "baEmNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "makeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "previousKms": {
+          "type": "number"
+        },
+        "periodKms": {
+          "type": "number"
+        },
+        "lastOilChangeKms": {
+          "type": "number"
+        },
+        "oilChangeFreqKms": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["on_road", "off_road"]
+        },
+        "dateOffRoad": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"
+        },
+        "dateOnRoad": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "locationId",
+        "baEmNo",
+        "makeType",
+        "previousKms",
+        "periodKms",
+        "lastOilChangeKms",
+        "oilChangeFreqKms",
+        "status",
+        "dateOffRoad",
+        "dateOnRoad",
+        "remarks",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OffRoadEvent": {
+      "title": "OffRoadEvent",
+      "description": "Active or historical off-road log entry for vehicles, equipment, and plants.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assetId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["vehicle", "equipment", "plant"]
+        },
+        "locationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "baEmNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "makeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "dateOffRoad": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "dateOnRoad": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["off_road", "restored"]
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "assetId",
+        "category",
+        "locationId",
+        "baEmNo",
+        "makeType",
+        "dateOffRoad",
+        "dateOnRoad",
+        "remarks",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SystemSetting": {
+      "title": "SystemSetting",
+      "description": "Administrative bootstrap sentinel and officer lock configuration.",
+      "type": "object",
+      "properties": {
+        "initialized": {
+          "type": "boolean"
+        },
+        "passcodeHash": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "salt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "MT Officer administrator privilege registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and location access assignments."
+    },
+    "/locations/{locationId}": {
+      "schema": { "$ref": "#/entities/Location" },
+      "description": "Operational MT unit locations."
+    },
+    "/locationCredentials/{locationId}": {
+      "schema": { "$ref": "#/entities/LocationCredential" },
+      "description": "Admin-only salted passcode hashes per location."
+    },
+    "/operatorGrants/{grantId}": {
+      "schema": { "$ref": "#/entities/OperatorGrant" },
+      "description": "Email-based location operator access grants."
+    },
+    "/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/FleetAsset" },
+      "description": "Vehicles, equipment, and plant register items."
+    },
+    "/offRoadEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/OffRoadEvent" },
+      "description": "Active and restored off-road incident records."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSetting" },
+      "description": "Bootstrap and officer lock configuration."
+    }
+  }
+}
